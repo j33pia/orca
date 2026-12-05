@@ -70,6 +70,16 @@ describe('linearIssueDescriptionMarkdownKey', () => {
     ['image alt', '![before](a.png)', '![after](a.png)'],
     ['image target', '![x](a.png)', '![x](b.png)'],
     ['image alt and target split', '![b:c](a)', '![c](a:b)'],
+    [
+      'reference image target',
+      '![d][a]\n\n[a]: x.png\n[b]: y.png',
+      '![d][b]\n\n[a]: x.png\n[b]: y.png'
+    ],
+    [
+      'reference link around inline code',
+      '[`run`][a]\n\n[a]: https://e.com/a\n[b]: https://e.com/b',
+      '[`run`][b]\n\n[a]: https://e.com/a\n[b]: https://e.com/b'
+    ],
     ['table alignment', '| a |\n| :- |\n| 1 |', '| a |\n| -: |\n| 1 |'],
     ['code block language', '```ts\nx\n```', '```js\nx\n```'],
     ['code block text', '```text\n- literal\n```', '```text\n* literal\n```'],
